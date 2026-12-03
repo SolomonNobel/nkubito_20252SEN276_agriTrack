@@ -1,0 +1,57 @@
+
+Session altered.
+
+
+CON_NAME                                                                        
+------------------------------                                                  
+C_20252SEN276_SOLOMON_AGRI_DB                                                   
+
+SYSTIMESTAMP                                                                    
+---------------------------------------------------------------------------     
+03-DEC-26 11.48.39.427000 PM +02:00                                             
+
+
+    CON_ID                                                                      
+----------                                                                      
+NAME                                                                            
+--------------------------------------------------------------------------------
+OPEN_MODE                                                                       
+----------                                                                      
+         4                                                                      
+C_20252SEN276_SOLOMON_AGRI_DB                                                   
+READ WRITE                                                                      
+                                                                                
+
+
+LOG_MODE                                                                        
+------------                                                                    
+ARCHIVELOG                                                                      
+
+ERROR:
+ORA-65011: Pluggable database A_20252SEN276_SOLOMON_AGRI_DB does not exist. 
+
+
+
+USERNAME                                                                        
+--------------------------------------------------------------------------------
+ACCOUNT_STATUS                   DEFAULT_TABLESPACE                             
+-------------------------------- ------------------------------                 
+TEMPORARY_TABLESPACE                                                            
+------------------------------                                                  
+SOLOMON_ADMIN                                                                   
+OPEN                             AGRI_DATA                                      
+AGRI_TEMP                                                                       
+                                                                                
+
+
+no rows selected
+
+
+no rows selected
+
+
+TABLESPACE_NAME                 MAX_BYTES                                       
+------------------------------ ----------                                       
+AGRI_DATA                              -1                                       
+AGRI_IDX                               -1                                       
+
