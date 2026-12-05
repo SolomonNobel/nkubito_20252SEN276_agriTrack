@@ -1,0 +1,77 @@
+SQL> 
+SQL> @C:\Users\Hello\Desktop\nkubito_20252SEN276_agriTrack\database\tests\08_constraint_tests.sql
+INSERT INTO cooperative (coop_name, district, sector)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SYS.UQ_COOPERATIVE_COOP_NAME) violated 
+
+
+INSERT INTO crop (crop_name, crop_category, unit_price_rwf)
+*
+ERROR at line 1:
+ORA-02290: check constraint (SYS.CK_CROP_UNIT_PRICE_RWF) violated 
+
+
+
+0 rows created.
+
+
+0 rows created.
+
+VALUES (NULL, 'GRAIN', 1000)
+        *
+ERROR at line 2:
+ORA-01400: cannot insert NULL into ("SYS"."CROP"."CROP_NAME") 
+
+
+SET unit_price_rwf = unit_price_rwf + 10
+    *
+ERROR at line 2:
+ORA-42399: cannot perform a DML operation on a read-only view 
+
+
+
+Rollback complete.
+
+SQL> @C:\Users\Hello\Desktop\nkubito_20252SEN276_agriTrack\database\tests\09_cascade_tests.sql
+
+CHILD_ROWS_BEFORE                                                                                                                                                                                       
+-----------------                                                                                                                                                                                       
+                0                                                                                                                                                                                       
+
+
+0 rows deleted.
+
+
+REMAINING_MATCHING_DELIVERY_INPUTS                                                                                                                                                                      
+----------------------------------                                                                                                                                                                      
+                                 0                                                                                                                                                                      
+
+
+Rollback complete.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row deleted.
+
+
+INPUT_NAME                                                                                           SUPPLIER_ID                                                                                        
+---------------------------------------------------------------------------------------------------- -----------                                                                                        
+TEMP_TEST_INPUT_999                                                                                                                                                                                     
+
+
+Rollback complete.
+
+
+0 rows deleted.
+
+
+Rollback complete.
+
+SQL> 
+SQL> SPOOL OFF;
