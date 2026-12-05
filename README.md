@@ -78,13 +78,7 @@ Cooperative Crop Input and Harvest Tracker
 - Completed so far: Drafted Phase I–IV sections, committed project files, and pushed updates to `origin/main`.
 - Remaining: Fill in final query counts above, confirm screenshot filename matches `phase4_validation_status.png`, and push the final commit.
 
-# Phase V Design Document — AgriTrack (`nkubito_20252SEN276_agriTrack`)
-
-**Student:** NKUBITO Solomon Nobel  
-**Student ID:** 20252SEN276  
-**Course:** INSY 8311 - Database Development with PL/SQL  
-**Target PDB:** `C_20252SEN276_SOLOMON_AGRI_DB` (Service: `orcl`)
-
+# Phase V Design Document 
 ---
 
 ## 1. Business Problems & Database Placement
