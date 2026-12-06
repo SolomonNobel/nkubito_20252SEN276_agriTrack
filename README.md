@@ -99,3 +99,54 @@ Full object reference and SQL\*Plus run commands are documented in [`plsql/READM
   * `03_ana_delivery_input_intensity.sql`: Delivery input intensity and seasonal value benchmarks (`AVG() OVER (PARTITION BY season_code)`).
 * **Compilation & Test Verification:** After compilation in `C_20252SEN276_SOLOMON_AGRI_DB`, `03_test_analytics.sql` checks `USER_OBJECTS` for any `INVALID` objects (`STATUS <> 'VALID'`) and executes all three analytics queries.
 * **Naming Conventions:** Functions `fnc_<name>`, procedures `prc_<name>`, package `pkg_agritrack`, cursors `cur_<name>`, parameters `p_<name>`, local variables `v_<name>`, constants `c_<name>` / `gc_<name>`.
+
+* # Phase VI: PL/SQL Programming, Triggers, and Autonomous Auditing
+
+## Overview
+Phase VI implements business-rule restriction logic, statement and compound DML triggers, and autonomous audit logging for the **AgriTrack** cooperative crop input and harvest management database (`nkubito_20252SEN276_agriTrack`). All database objects are deployed and verified in Oracle PDB **`C_20252SEN276_SOLOMON_AGRI_DB`** under schema **`SOLOMON_ADMIN`**.
+
+## Environment & Schema Context
+* **Pluggable Database (PDB):** `C_20252SEN276_SOLOMON_AGRI_DB`
+* **Schema:** `SOLOMON_ADMIN`
+* **Core Monitored & Audit Tables:**
+  * `HOLIDAYS` (3 baseline rows)
+  * `STG_HARVEST_DATA` (520 baseline rows)
+  * `DML_AUDIT_LOG` (9 columns: `audit_id`, `db_username`, `session_user`, `event_ts`, `table_name`, `dml_operation`, `decision_status`, `reason_message`, `row_key_info`)
+
+## Phase VI Database Objects & Status
+All five core Phase VI PL/SQL and sequence objects compile cleanly with status **`VALID`**, and both triggers are **`ENABLED`**:
+
+| Object Name | Object Type | Target / Purpose | Status |
+| :--- | :--- | :--- | :--- |
+| `FNC_IS_DML_RESTRICTED` | `FUNCTION` | Evaluates whether DML operations are restricted under current business rules | `VALID` |
+| `PRC_LOG_DML_AUDIT` | `PROCEDURE` | Writes audit records using `PRAGMA AUTONOMOUS_TRANSACTION` and `SEQ_DML_AUDIT_LOG` | `VALID` |
+| `SEQ_DML_AUDIT_LOG` | `SEQUENCE` | Generates sequential primary keys (`audit_id`) for `DML_AUDIT_LOG` | `VALID` |
+| `TRG_HOLIDAYS_DML_GUARD` | `TRIGGER` | `BEFORE STATEMENT` trigger on `HOLIDAYS` (`INSERT OR UPDATE OR DELETE`) | `VALID` (`ENABLED`) |
+| `TRG_STG_HARVEST_COMPOUND` | `TRIGGER` | `COMPOUND` trigger on `STG_HARVEST_DATA` (`INSERT OR UPDATE OR DELETE`) | `VALID` (`ENABLED`) |
+
+## Execution Order & Script Structure
+Run the Phase VI scripts in sequence inside SQL\*Plus connected to `C_20252SEN276_SOLOMON_AGRI_DB` (`SOLOMON_ADMIN`):
+
+1. `scripts/01_audit_sequence_and_proc.sql` — Creates/replaces `SEQ_DML_AUDIT_LOG` and the autonomous logging procedure `PRC_LOG_DML_AUDIT`.
+2. `scripts/02_restriction_function.sql` — Creates/replaces `FNC_IS_DML_RESTRICTED`.
+3. `scripts/03_dml_triggers.sql` — Creates/replaces `TRG_HOLIDAYS_DML_GUARD` and `TRG_STG_HARVEST_COMPOUND`.
+4. `scripts/04_verify_phase6_cleanup.sql` — Cleans audit test entries, resets sequence state, checks trigger status, and verifies baseline counts.
+
+> **Dependency Note:** If `04_verify_phase6_cleanup.sql` recreates `SEQ_DML_AUDIT_LOG`, re-run `01_audit_sequence_and_proc.sql` and `03_dml_triggers.sql` afterward so all dependent procedures and triggers remain `VALID` before taking final status screenshots.
+
+## Verification & Screenshots
+
+### 1. Valid Objects & Schema Context (`phase6_01_objects_valid.png`)
+Confirms active PDB `C_20252SEN276_SOLOMON_AGRI_DB`, schema `SOLOMON_ADMIN`, and `VALID` status across `FNC_IS_DML_RESTRICTED`, `PRC_LOG_DML_AUDIT`, `SEQ_DML_AUDIT_LOG`, `TRG_HOLIDAYS_DML_GUARD`, and `TRG_STG_HARVEST_COMPOUND`.
+
+![Phase VI Valid Objects](screenshots/phase6_01_objects_valid.png)
+
+### 2. Audit Log & Trigger Verification (`phase6_02_audit_log_check.png`)
+Shows post-cleanup table counts (`DML_AUDIT_LOG = 0`, `HOLIDAYS = 3`, `STG_HARVEST_DATA = 520`), both triggers in `ENABLED` state, formatted column display settings, and `DML_AUDIT_LOG` queried cleanly (`no rows selected` after cleanup).
+
+![Phase VI Audit Log Check](screenshots/phase6_02_audit_log_check.png)
+
+### 3. Baseline Row Counts & Trigger State (`phase6_03_baseline_counts.png`)
+Confirms exact baseline row counts (`DML_AUDIT_LOG = 0`, `HOLIDAYS = 3`, `STG_HARVEST_DATA = 520`) and `ENABLED` status for `TRG_HOLIDAYS_DML_GUARD` and `TRG_STG_HARVEST_COMPOUND`.
+
+![Phase VI Baseline Counts](screenshots/phase6_03_baseline_counts.png)
