@@ -150,3 +150,52 @@ Shows post-cleanup table counts (`DML_AUDIT_LOG = 0`, `HOLIDAYS = 3`, `STG_HARVE
 Confirms exact baseline row counts (`DML_AUDIT_LOG = 0`, `HOLIDAYS = 3`, `STG_HARVEST_DATA = 520`) and `ENABLED` status for `TRG_HOLIDAYS_DML_GUARD` and `TRG_STG_HARVEST_COMPOUND`.
 
 ![Phase VI Baseline Counts](screenshots/phase6_03_baseline_counts.png)
+
+
+
+# AgriTrack — Cooperative Crop Input and Harvest Tracker
+
+## Identity
+* **Project Title:** AgriTrack — Cooperative Crop Input and Harvest Tracker (`nkubito_20252SEN276_agriTrack`)
+* **Author:** NKUBITO Solomon Nobel
+* **Student ID:** 20252SEN276
+* **Group:** [Insert Group, e.g., Group 4 / Group A–D]
+* **Course & Instructor:** INSY 8311 — Database Development with PL/SQL (Instructor: Eric Maniraguha)
+* **Pluggable Database (PDB):** `C_20252SEN276_SOLOMON_AGRI_DB` (Schema: `SOLOMON_ADMIN`)
+
+## Problem and Objectives
+* **Problem Statement:** Rural agricultural cooperatives often track crop input distributions and harvests using manual registers or disconnected spreadsheets, leading to allocation errors, duplicate entries, lack of seasonal/district visibility, and weak auditability over sensitive data changes.
+* **Main Objective:** Design and implement an Oracle PL/SQL database solution and interactive console that enforces business and security rules, logs data changes, and surfaces reliable harvest and operational insights.
+* **Specific Objectives:**
+  * Normalize and model cooperative input and harvest data into a 3rd Normal Form (3NF) schema with clear documentation.
+  * Provision and populate a dedicated Oracle pluggable database (`C_20252SEN276_SOLOMON_AGRI_DB`) using repeatable SQL scripts.
+  * Build PL/SQL procedures, functions, packages, cursors, and analytic queries to process business logic and reporting.
+  * Enforce weekday/holiday DML restrictions, privilege controls, bind-variable SQL injection protection, and audit logging.
+  * Deliver an interactive Phase VII console (`innovation/app.py`) and end-to-end 8-stage pipeline documentation.
+
+## Data Source
+* **Dataset:** AgriTrack Cooperative Harvest & Input Dataset (staged in `STG_HARVEST_DATA` alongside `HOLIDAYS` and reference/operational tables)
+* **Source Link:** [Insert Dataset URL]
+* **License:** [Insert Dataset License, e.g., CC BY 4.0 / Academic Sample Dataset]
+* **Size:** [Insert Dataset Size & Row Counts, e.g., 520 staging harvest rows, 3 holiday rows; exact file size in MB/KB]
+* **Dataset Card:** See [`data/dataset_card.md`](data/dataset_card.md)
+
+## Business Process
+* **Modeling Tool:** draw.io (`diagrams.net`)
+* **Published Diagram Link:** [Insert Published Phase I Swimlane / Business Process Diagram Link] (also stored under `docs/business_process/` as applicable)
+
+## Database Design
+* **Entity-Relationship Diagram (ERD):** See [`docs/design/erd.png`](docs/design/erd.png)
+* **Normalization & Data Dictionary:** See [`docs/design/normalization.md`](docs/design/normalization.md) and [`docs/design/data_dictionary.md`](docs/design/data_dictionary.md)
+
+## How to Run
+Run scripts in order from your project root (`C:\Users\Hello\Desktop\nkubito_20252SEN276_agriTrack` on Windows or the cloned repository directory):
+
+1. **Create Python virtual environment and install dependencies:**
+   ```bash
+   python -m venv .venv
+   # Windows:
+   .venv\Scripts\activate
+   # macOS/Linux:
+   source .venv/bin/activate
+   pip install -r requirements.txt
