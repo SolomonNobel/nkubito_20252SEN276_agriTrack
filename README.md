@@ -151,7 +151,7 @@ Confirms exact baseline row counts (`DML_AUDIT_LOG = 0`, `HOLIDAYS = 3`, `STG_HA
 
 ![Phase VI Baseline Counts](screenshots/phase6_03_baseline_counts.png)
 
-##AgriTrack — Phase VII Markdown (Documentation, Innovation and Final Presentation)
+**AgriTrack — Phase VII Markdown (Documentation, Innovation and Final Presentation)**
 
 Problem and Objectives
 
