@@ -151,51 +151,129 @@ Confirms exact baseline row counts (`DML_AUDIT_LOG = 0`, `HOLIDAYS = 3`, `STG_HA
 
 ![Phase VI Baseline Counts](screenshots/phase6_03_baseline_counts.png)
 
+AgriTrack — Phase VII Markdown (Documentation, Innovation and Final Presentation)
+
+Problem and Objectives
+
+Problem Statement: Rural agricultural cooperatives often track crop input distributions and harvests using manual registers or disconnected spreadsheets, leading to allocation errors, duplicate entries, lack of seasonal/district visibility, and weak auditability over sensitive data changes.
+
+Main Objective: Design and implement an Oracle PL/SQL database solution and interactive console that enforces business and security rules, logs data changes, and surfaces reliable harvest and operational insights.
+
+Specific Objectives:
+
+Normalize and model cooperative input and harvest data into a 3rd Normal Form (3NF) schema with clear documentation.
+
+Provision and populate a dedicated Oracle pluggable database (C_20252SEN276_SOLOMON_AGRI_DB) using repeatable SQL scripts.
+
+Build PL/SQL procedures, functions, packages, cursors, and analytic queries to process business logic and reporting.
+
+Enforce weekday/holiday DML restrictions, privilege controls, bind-variable SQL injection protection, and audit logging.
+
+Deliver an interactive Phase VII console (innovation/app.py) and end-to-end 8-stage pipeline documentation.
+
+Data Source
+
+Dataset: AgriTrack Cooperative Harvest & Input Dataset (staged in STG_HARVEST_DATA alongside HOLIDAYS and reference/operational tables)
+
+Source Link: [Insert Dataset URL]
+
+License: [Insert Dataset License, e.g., CC BY 4.0 / Academic Sample Dataset]
+
+Size: [Insert Dataset Size & Row Counts, e.g., 520 staging harvest rows, 3 holiday rows; exact file size in MB/KB]
+
+Dataset Card: See data/dataset_card.md
+
+Business Process
+
+Modeling Tool: draw.io (diagrams.net)
+
+Published Diagram Link: [Insert Published Phase I Swimlane / Business Process Diagram Link] (also stored under docs/business_process/ as applicable)
+
+Database Design
+
+Entity-Relationship Diagram (ERD): See docs/design/erd.png
+
+Normalization & Data Dictionary: See docs/design/normalization.md and docs/design/data_dictionary.md
+
+How to Run
+
+Run scripts in order from your project root (C:\Users\Hello\Desktop\nkubito_20252SEN276_agriTrack on Windows or the cloned repository directory):
+
+Create Python virtual environment and install dependencies:
+
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+pip install -r requirements.txt
 
 
-# AgriTrack — Cooperative Crop Input and Harvest Tracker
+Provision the PDB, tablespaces, user, and schema objects (database/setup/):
+Connect to your Oracle environment as SYSDBA / DBA and execute the setup scripts in sequence (01_create_pdb.sql through 05_verify.sql), substituting <your_password> where prompted.
 
-## Identity
-* **Project Title:** AgriTrack — Cooperative Crop Input and Harvest Tracker (`nkubito_20252SEN276_agriTrack`)
-* **Author:** NKUBITO Solomon Nobel
-* **Student ID:** 20252SEN276
-* **Group:** [Insert Group, e.g., Group 4 / Group A–D]
-* **Course & Instructor:** INSY 8311 — Database Development with PL/SQL (Instructor: Eric Maniraguha)
-* **Pluggable Database (PDB):** `C_20252SEN276_SOLOMON_AGRI_DB` (Schema: `SOLOMON_ADMIN`)
+Load and clean data (Phase IV):
+Run your data loading and cleaning scripts to populate HOLIDAYS, STG_HARVEST_DATA, and core 3NF tables.
 
-## Problem and Objectives
-* **Problem Statement:** Rural agricultural cooperatives often track crop input distributions and harvests using manual registers or disconnected spreadsheets, leading to allocation errors, duplicate entries, lack of seasonal/district visibility, and weak auditability over sensitive data changes.
-* **Main Objective:** Design and implement an Oracle PL/SQL database solution and interactive console that enforces business and security rules, logs data changes, and surfaces reliable harvest and operational insights.
-* **Specific Objectives:**
-  * Normalize and model cooperative input and harvest data into a 3rd Normal Form (3NF) schema with clear documentation.
-  * Provision and populate a dedicated Oracle pluggable database (`C_20252SEN276_SOLOMON_AGRI_DB`) using repeatable SQL scripts.
-  * Build PL/SQL procedures, functions, packages, cursors, and analytic queries to process business logic and reporting.
-  * Enforce weekday/holiday DML restrictions, privilege controls, bind-variable SQL injection protection, and audit logging.
-  * Deliver an interactive Phase VII console (`innovation/app.py`) and end-to-end 8-stage pipeline documentation.
+Deploy PL/SQL logic, triggers, and security objects (Phases V–VI):
+Execute your procedures, functions, packages, and triggers in plsql/ (each starting with the required student/project header).
 
-## Data Source
-* **Dataset:** AgriTrack Cooperative Harvest & Input Dataset (staged in `STG_HARVEST_DATA` alongside `HOLIDAYS` and reference/operational tables)
-* **Source Link:** [Insert Dataset URL]
-* **License:** [Insert Dataset License, e.g., CC BY 4.0 / Academic Sample Dataset]
-* **Size:** [Insert Dataset Size & Row Counts, e.g., 520 staging harvest rows, 3 holiday rows; exact file size in MB/KB]
-* **Dataset Card:** See [`data/dataset_card.md`](data/dataset_card.md)
+Run tests and trace verification:
+Execute test scripts in tests/ and review TKPROF output in trace/ to verify functionality, security enforcement, and performance.
 
-## Business Process
-* **Modeling Tool:** draw.io (`diagrams.net`)
-* **Published Diagram Link:** [Insert Published Phase I Swimlane / Business Process Diagram Link] (also stored under `docs/business_process/` as applicable)
+Launch the Phase VII innovation console:
 
-## Database Design
-* **Entity-Relationship Diagram (ERD):** See [`docs/design/erd.png`](docs/design/erd.png)
-* **Normalization & Data Dictionary:** See [`docs/design/normalization.md`](docs/design/normalization.md) and [`docs/design/data_dictionary.md`](docs/design/data_dictionary.md)
+streamlit run innovation/app.py
 
-## How to Run
-Run scripts in order from your project root (`C:\Users\Hello\Desktop\nkubito_20252SEN276_agriTrack` on Windows or the cloned repository directory):
 
-1. **Create Python virtual environment and install dependencies:**
-   ```bash
-   python -m venv .venv
-   # Windows:
-   .venv\Scripts\activate
-   # macOS/Linux:
-   source .venv/bin/activate
-   pip install -r requirements.txt
+Connect to DSN localhost:1521/C_20252SEN276_SOLOMON_AGRI_DB as SOLOMON_ADMIN using <your_password> (never hardcode passwords in code or commits).
+
+PL/SQL, Triggers and Security
+
+Procedures, Functions & Packages: Modular PL/SQL routines handle business operations, calculations, cursor processing, and window-function analytics across cooperative records.
+
+Triggers & Rule Enforcement: DML triggers validate operations against business rules—such as restricting INSERT, UPDATE, or DELETE on weekdays or holidays—returning clear error messages when violated.
+
+Audit Logging (DML_AUDIT_LOG): Allowed and denied actions are recorded with key context (user, timestamp/date, target table, operation, and outcome/status) so denied attempts remain visible even when blocked.
+
+Access Control & SQL Injection Prevention: Database privileges restrict unauthorized users, parameterized bind variables prevent SQL injection in queries, and PL/SQL triggers remain active on the PDB regardless of client tool.
+
+Innovation
+
+Overview: The Phase VII interactive console (innovation/app.py) connects directly to the live Oracle PDB (C_20252SEN276_SOLOMON_AGRI_DB), displays live table counts (HOLIDAYS, STG_HARVEST_DATA, DML_AUDIT_LOG), and supports bind-variable querying and inspection while respecting database-enforced PL/SQL rules.
+
+Tools Used: Python, Streamlit, and Oracle database connectivity (oracledb / SQL layer).
+
+Documentation & Evidence: See innovation/README.md and console screenshots in innovation/screenshots/ / screenshots/.
+
+Data Pipeline, Challenges and Future Work
+
+8-Stage Data Pipeline: See docs/pipeline/data_pipeline.png (also featured on Slide 9 of the final presentation):
+
+Data Source (Phases 0, II): Raw dataset link, license, size, and raw file in data/raw/.
+
+Quality Check & Design (Phase II): Issue counts in data/dataset_card.md, UNF → 3NF normalization, ERD, and data dictionary.
+
+Database (Phase III): Pluggable database C_20252SEN276_SOLOMON_AGRI_DB, SOLOMON_ADMIN user, and tablespaces.
+
+Cleaning & Loading (Phase IV): Type casting, null/duplicate handling, and loading into staging and 3NF tables.
+
+Business Logic (Phase V): PL/SQL procedures, functions, packages, cursors, and window-function analyses.
+
+Rules, Security & Auditing (Phase VI): Allow/deny triggers and DML_AUDIT_LOG auditing.
+
+Innovation (Phase VII): Interactive Streamlit console connected to the PDB reading data and invoking/respecting PL/SQL logic.
+
+Final Results (Phase VII): Live KPIs, filtered views, audit visibility, and operational decisions.
+
+Challenges & Solutions: Handled local environment/pathing setup, Oracle account lockouts (ORA-28000) and listener persistence (LOCAL_LISTENER / PDB open state), column ordering and bind-variable query behavior in the console, and keeping credentials out of source files.
+
+Future Work: Add automated scheduled jobs/alerts (e.g., DBMS_SCHEDULER), expand role-based access views and richer analytics/forecasting, and streamline automated regression test scripts.
+
+References
+
+Oracle Corporation. (2026). Oracle Database PL/SQL Language Reference and Oracle AI Database Documentation. https://docs.oracle.com/
+
+Streamlit Inc. (2026). Streamlit Documentation. https://docs.streamlit.io/
+
+[Add any dataset or course reference entries in APA format]
